@@ -50,6 +50,7 @@ export const authApi = {
 export const servicosApi = {
   catalogo: () => request("/servicos/catalogo"),
   meus: () => request("/servicos/meus"),
+  porId: (id) => request(`/servicos/${id}`),
   criar: (dados) => request("/servicos", { method: "POST", body: dados }),
 };
 

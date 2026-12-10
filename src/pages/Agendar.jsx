@@ -13,18 +13,12 @@ export default function Agendar() {
   const [hora, setHora] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  // O contrato da API não tem GET /servicos/:id, então o serviço é
-  // buscado no catálogo (ver API_CONTRACT.md, "Sugestões para a dupla").
+  // A API expõe GET /servicos/:id (ver API_CONTRACT.md, "Sugestões
+  // para a dupla"), então o serviço é buscado direto por id.
   useEffect(() => {
     servicosApi
-      .catalogo()
-      .then((lista) => {
-        const encontrado = lista.find(
-          (item) => String(item.id) === String(servicoId)
-        );
-        if (!encontrado) {
-          throw new Error("Serviço não encontrado.");
-        }
+      .porId(servicoId)
+      .then((encontrado) => {
         setServico(encontrado);
       })
       .catch((err) => setErro(err.message))
