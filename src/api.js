@@ -62,4 +62,27 @@ export const contratacoesApi = {
     request(`/contratacoes/${id}`, { method: "PATCH", body: { status } }),
 };
 
+// Administração (só usuários com tipo "admin").
+// Atenção: as contagens ficam em GET /api/admin (não /api/admin/contagens).
+export const adminApi = {
+  contagens: () => request("/admin"),
+  usuarios: () => request("/admin/usuarios"),
+  alterarTipo: (id, tipo) =>
+    request(`/admin/usuarios/${id}/tipo`, {
+      method: "PATCH",
+      body: { tipo },
+    }),
+  excluirUsuario: (id) =>
+    request(`/admin/usuarios/${id}`, { method: "DELETE" }),
+  servicos: () => request("/admin/servicos"),
+  excluirServico: (id) =>
+    request(`/admin/servicos/${id}`, { method: "DELETE" }),
+  contratacoes: () => request("/admin/contratacoes"),
+  alterarStatus: (id, status) =>
+    request(`/admin/contratacoes/${id}/status`, {
+      method: "PATCH",
+      body: { status },
+    }),
+};
+
 export default request;

@@ -33,6 +33,9 @@ export default function Layout() {
                 </>
               )}
               <NavLink to="/contratacoes/minhas">Minhas contratações</NavLink>
+              {user.tipo === "admin" && (
+                <NavLink to="/admin">Administração</NavLink>
+              )}
             </>
           ) : (
             <>

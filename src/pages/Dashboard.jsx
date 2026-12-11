@@ -65,21 +65,13 @@ export default function Dashboard() {
             </Link>
           </>
         ) : user.tipo === "admin" ? (
-          <div className="card">
+          <Link className="card card-link" to="/admin">
             <h2>Área do administrador</h2>
             <p>
-              Você é administrador do ConectaServ. A gestão de usuários,
-              serviços e contratações fica no painel do backend.
+              Você é administrador do ConectaServ. Gerencie usuários,
+              serviços e contratações no painel de administração.
             </p>
-            <a
-              className="btn btn-primary"
-              href="http://localhost:5000/admin"
-              target="_blank"
-              rel="noreferrer"
-            >
-              Abrir painel do backend
-            </a>
-          </div>
+          </Link>
         ) : (
           <div className="card">
             <h2>Quero ser prestador</h2>

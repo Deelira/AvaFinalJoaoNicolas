@@ -79,6 +79,28 @@ Sem `supports_credentials=True`, o cookie de sessão não atravessa a origem e o
   - `aceito` / `recusado`: só o **prestador** do serviço, e só quando está `pendente`.
   - `concluido`: só o **prestador** do serviço, e só quando está `aceito`.
 
+### Administração (só usuários com tipo `"admin"`)
+
+O painel de super admin do front (`/admin`) consome estes endpoints. Todos exigem login (`401` sem sessão) e tipo `"admin"` (`403` para cliente e prestador). Erros sempre `{"erro": "..."}`. Nunca devolvem `senha_hash`.
+
+| Método | Rota | Corpo | Sucesso | Erros |
+|--------|------|-------|---------|-------|
+| GET | `/admin` | — | `200 { "total_usuarios": 3, "total_servicos": 2, "total_contratacoes": 1, "total_admins": 1 }` | `401` sem login · `403` se não for admin |
+| GET | `/admin/usuarios` | — | `200 [ { "id": 1, "nome": "Ana", "email": "ana@email.com", "tipo": "cliente" } ]` | `401` sem login · `403` se não for admin |
+| PATCH | `/admin/usuarios/:id/tipo` | `{ "tipo": "prestador" }` | `200` — o usuário atualizado, no mesmo formato da linha acima | `401` sem login · `403` se não for admin · `400 {"erro": ...}` — tipo inválido, mudar o próprio tipo ou rebaixar o último admin · `404` usuário inexistente |
+| DELETE | `/admin/usuarios/:id` | — | `200 { "ok": true }` — apaga em cascata os serviços e as contratações do usuário | `401` sem login · `403` se não for admin · `400 {"erro": ...}` — excluir a própria conta ou o último admin · `404` usuário inexistente |
+| GET | `/admin/servicos` | — | `200 [ { "id": 1, "titulo": "Limpeza residencial", "descricao": "...", "preco": 150.0, "prestador_id": 2, "prestador_nome": "Carlos" } ]` | `401` sem login · `403` se não for admin |
+| DELETE | `/admin/servicos/:id` | — | `200 { "ok": true }` — apaga o serviço e as contratações dele | `401` sem login · `403` se não for admin · `404` serviço inexistente |
+| GET | `/admin/contratacoes` | — | `200 [ ... ]` — no mesmo formato de `POST /contratacoes`, com `cliente_nome` e `servico_titulo` a mais | `401` sem login · `403` se não for admin |
+| PATCH | `/admin/contratacoes/:id/status` | `{ "status": "aceito" }` | `200` — a contratação atualizada, no formato de `GET /admin/contratacoes` | `401` sem login · `403` se não for admin · `400 {"erro": ...}` — status inválido ou transição não permitida · `404` contratação inexistente |
+
+- As contagens ficam em `GET /api/admin` (a rota `/api/admin/contagens` **não** existe).
+- `tipo` no PATCH aceita `"cliente"`, `"prestador"` ou `"admin"`.
+- Transições de status permitidas para o admin (`TRANSICOES_ADMIN` no backend):
+  - `pendente` → `aceito`, `recusado` ou `cancelado`;
+  - `aceito` → `concluido` ou `cancelado`;
+  - `recusado`, `concluido` e `cancelado` são finais e não mudam mais.
+
 ## Fluxo das telas (para referência)
 
 | Rota do front | O que faz | Chamadas à API |
@@ -89,14 +111,15 @@ Sem `supports_credentials=True`, o cookie de sessão não atravessa a origem e o
 | `/catalogo` | Lista todos os serviços | `GET /servicos/catalogo` |
 | `/servicos/novo` | Cadastrar serviço (só prestador) | `POST /servicos` |
 | `/servicos/meus` | Serviços do prestador logado | `GET /servicos/meus` |
-| `/contratacoes/agendar/:servicoId` | Agendar data e hora | `GET /servicos/catalogo` (para exibir o serviço), `POST /contratacoes` |
+| `/contratacoes/agendar/:servicoId` | Agendar data e hora | `GET /servicos/:servicoId` (para exibir o serviço), `POST /contratacoes` |
 | `/contratacoes/minhas` | Contratações do cliente, com Cancelar (se pendente) | `GET /contratacoes/minhas`, `PATCH /contratacoes/:id` |
 | `/contratacoes/recebidas` | Pedidos do prestador, com Aceitar/Recusar (se pendente) e Concluir (se aceito) | `GET /contratacoes/recebidas`, `PATCH /contratacoes/:id` |
+| `/admin` | Painel de super admin (só admin): contagens, usuários, serviços e contratações | `GET /admin`, `GET /admin/usuarios`, `PATCH /admin/usuarios/:id/tipo`, `DELETE /admin/usuarios/:id`, `GET /admin/servicos`, `DELETE /admin/servicos/:id`, `GET /admin/contratacoes`, `PATCH /admin/contratacoes/:id/status` |
 
 Sem usuário logado, qualquer rota protegida redireciona para `/login`.
 
 ## Sugestões para a dupla (não obrigatórias)
 
-- **Adicionar `GET /servicos/:id`**: hoje a tela de agendamento busca o serviço dentro do catálogo (`GET /servicos/catalogo`) porque não existe busca por id. Um `GET /servicos/:id` deixaria o front mais simples e rápido.
+- ~~**Adicionar `GET /servicos/:id`**~~ — **implementado em 10/12/2026**: a tela de agendamento agora busca o serviço direto por id (`GET /servicos/:id`) em vez de baixar o catálogo inteiro.
 - **`POST /auth/register` com login automático**: se o cadastro já criasse a sessão, o front poderia ir direto para o Dashboard. Hoje o front redireciona para o login após o cadastro — funciona dos dois jeitos, mas avise se mudarem o comportamento.
 - **Padronizar o `204`**: o professor usa `204` sem corpo no DELETE. Se algum endpoint devolver `204`, o front já trata (corpo vazio não quebra o `request()`).

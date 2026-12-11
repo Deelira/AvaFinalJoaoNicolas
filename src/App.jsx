@@ -1,6 +1,7 @@
 import { Route, Routes } from "react-router-dom";
 import Layout from "./components/Layout.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import AdminRoute from "./components/AdminRoute.jsx";
 import Login from "./pages/Login.jsx";
 import Register from "./pages/Register.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -10,6 +11,7 @@ import MeusServicos from "./pages/MeusServicos.jsx";
 import Agendar from "./pages/Agendar.jsx";
 import MinhasContratacoes from "./pages/MinhasContratacoes.jsx";
 import Recebidas from "./pages/Recebidas.jsx";
+import Admin from "./pages/Admin.jsx";
 
 export default function App() {
   return (
@@ -72,6 +74,14 @@ export default function App() {
             <ProtectedRoute>
               <Recebidas />
             </ProtectedRoute>
+          }
+        />
+        <Route
+          path="/admin"
+          element={
+            <AdminRoute>
+              <Admin />
+            </AdminRoute>
           }
         />
 
