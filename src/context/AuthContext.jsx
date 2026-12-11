@@ -7,7 +7,6 @@ export function AuthProvider({ children }) {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Ao carregar o app, verifica se já existe uma sessão ativa no backend.
   useEffect(() => {
     authApi
       .me()

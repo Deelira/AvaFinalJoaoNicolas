@@ -10,7 +10,6 @@ const TIPO_LABEL = {
 
 const TIPOS = ["cliente", "prestador", "admin"];
 
-// Próximos status permitidos para o admin, iguais a TRANSICOES_ADMIN do backend.
 const PROXIMOS_STATUS = {
   pendente: ["aceito", "recusado", "cancelado"],
   aceito: ["concluido", "cancelado"],
@@ -47,12 +46,10 @@ export default function Admin() {
       .finally(() => setCarregando(false));
   }, []);
 
-  // As contagens mudam quando um usuário vira admin ou algo é excluído.
   async function recarregarContagens() {
     try {
       setContagens(await adminApi.contagens());
     } catch {
-      // A página continua com as contagens antigas; o erro aparece na ação.
     }
   }
 
@@ -99,7 +96,6 @@ export default function Admin() {
       setUsuarios((lista) =>
         lista.filter((item) => item.id !== usuario.id)
       );
-      // Serviços e contratações do usuário excluído somem junto no backend.
       setServicos((lista) =>
         lista.filter((item) => item.prestador_id !== usuario.id)
       );

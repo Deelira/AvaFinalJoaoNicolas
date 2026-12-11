@@ -1,10 +1,3 @@
-// src/api.js
-// Camada de acesso à API do ConectaServ (Flask).
-// Base: http://localhost:5000/api
-// Autenticação por sessão (cookie): todo fetch usa credentials: "include",
-// por isso o backend precisa liberar o CORS com supports_credentials=True
-// para a origem http://localhost:5173 (ver API_CONTRACT.md).
-
 const API_BASE = "http://localhost:5000/api";
 
 async function request(path, { method = "GET", body } = {}) {
@@ -52,6 +45,8 @@ export const servicosApi = {
   meus: () => request("/servicos/meus"),
   porId: (id) => request(`/servicos/${id}`),
   criar: (dados) => request("/servicos", { method: "POST", body: dados }),
+  atualizar: (id, dados) => request(`/servicos/${id}`, { method: "PATCH", body: dados }),
+  excluir: (id) => request(`/servicos/${id}`, { method: "DELETE" }),
 };
 
 export const contratacoesApi = {
@@ -62,8 +57,6 @@ export const contratacoesApi = {
     request(`/contratacoes/${id}`, { method: "PATCH", body: { status } }),
 };
 
-// Administração (só usuários com tipo "admin").
-// Atenção: as contagens ficam em GET /api/admin (não /api/admin/contagens).
 export const adminApi = {
   contagens: () => request("/admin"),
   usuarios: () => request("/admin/usuarios"),

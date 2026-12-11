@@ -1,8 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
-// Envolve rotas que exigem login E tipo "admin".
-// Sem login, volta para /login; logado mas sem ser admin, volta para /.
 export default function AdminRoute({ children }) {
   const { user, loading } = useAuth();
 

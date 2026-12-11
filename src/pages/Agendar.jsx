@@ -13,8 +13,6 @@ export default function Agendar() {
   const [hora, setHora] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  // A API expõe GET /servicos/:id (ver API_CONTRACT.md, "Sugestões
-  // para a dupla"), então o serviço é buscado direto por id.
   useEffect(() => {
     servicosApi
       .porId(servicoId)

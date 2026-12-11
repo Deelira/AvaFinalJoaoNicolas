@@ -59,6 +59,8 @@ Sem `supports_credentials=True`, o cookie de sessão não atravessa a origem e o
 | GET | `/servicos/catalogo` | — | `200 [ { "id": 1, "titulo": "Limpeza residencial", "descricao": "...", "preco": 150.0, "prestador_id": 2, "prestador_nome": "Carlos" } ]` | `401` sem login |
 | GET | `/servicos/meus` | — | `200 [ ... ]` — só os serviços do prestador logado, no mesmo formato do catálogo | `401` sem login · `403` se não for prestador |
 | POST | `/servicos` | `{ "titulo": "...", "descricao": "...", "preco": 150.0 }` | `201 { "id": 1, "titulo": "...", "descricao": "...", "preco": 150.0, "prestador_id": 2, "prestador_nome": "Carlos" }` | `401` sem login · `403` se não for prestador · `400 {"erro": ...}` — título/descrição vazios, preço inválido ou ≤ 0 |
+| PATCH | `/servicos/:id` | `{ "titulo": "...", "descricao": "...", "preco": 150.0 }` | `200` — o serviço atualizado, no mesmo formato do POST acima | `401` sem login · `403` se o serviço for de outro prestador · `400 {"erro": ...}` — título/descrição vazios, preço inválido ou ≤ 0 · `404` serviço inexistente |
+| DELETE | `/servicos/:id` | — | `200 { "ok": true }` — apaga o serviço do prestador logado | `401` sem login · `403` se o serviço for de outro prestador · `404` serviço inexistente |
 
 - `preco` é **número** (float), não string. O front envia `Number(preco)`.
 - O catálogo exige login (igual ao backend atual, que redireciona para o login).

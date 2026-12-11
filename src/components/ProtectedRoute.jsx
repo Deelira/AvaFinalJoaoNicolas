@@ -1,7 +1,6 @@
 import { Navigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext.jsx";
 
-// Envolve rotas que exigem login. Sem usuário logado, volta para /login.
 export default function ProtectedRoute({ children }) {
   const { user, loading } = useAuth();
 

@@ -1,5 +1,3 @@
-/* ConectaServ — estilo simples, limpo e responsivo. */
-
 * {
   box-sizing: border-box;
 }
@@ -58,7 +56,6 @@ p {
   flex-direction: column;
 }
 
-/* Cabeçalho e navegação */
 .header {
   background: var(--card);
   border-bottom: 1px solid var(--border);
@@ -120,7 +117,6 @@ p {
   border-top: 1px solid var(--border);
 }
 
-/* Cartões e listas */
 .card {
   background: var(--card);
   border: 1px solid var(--border);
@@ -170,7 +166,6 @@ p {
   color: var(--primary);
 }
 
-/* Números grandes dos cartões de contagem do painel de administração */
 .stat-number {
   font-size: 2rem;
   font-weight: 800;
@@ -205,7 +200,6 @@ section > h2 {
   margin-bottom: 1rem;
 }
 
-/* Formulários */
 .form {
   display: flex;
   flex-direction: column;
@@ -250,7 +244,6 @@ textarea {
   resize: vertical;
 }
 
-/* Botões */
 .btn {
   font: inherit;
   font-weight: 600;
@@ -312,7 +305,6 @@ textarea {
   width: auto;
 }
 
-/* Alertas e selos de status */
 .alert {
   padding: 0.75rem 1rem;
   border-radius: 8px;

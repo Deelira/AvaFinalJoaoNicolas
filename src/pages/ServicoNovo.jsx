@@ -12,7 +12,6 @@ export default function ServicoNovo() {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  // Só prestador cadastra serviço (o backend também bloqueia com 403).
   if (user.tipo !== "prestador") {
     return (
       <section className="card card-narrow">
